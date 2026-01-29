@@ -1,0 +1,166 @@
+<app-hero-slider></app-hero-slider>
+
+<div class="section-light-bg">
+    <div class="container text-center">
+        <h2 class="title-primary">
+            {{ translationService.translations()['HOME']?.['OUR_MESSAGE'] }}
+        </h2>
+        <p class="subtitle">{{ translationService.translations()['HOME']?.['OUR_MESSAGE_CONTENT'] }}</p>
+        <!-- <div class="flex-center">
+            <button class="btn-primary">
+                {{ translationService.translations()['NAV']?.['ABOUT'] }}
+            </button>
+        </div> -->
+    </div>
+</div>
+
+<div class="container section">
+
+    <h2 class="title-primary text-center subtitle">
+        {{ translationService.translations()['HOME']?.['SECTIONS'] }}
+    </h2>
+
+    <div class="grid-layout">
+        <!-- Quran Translation -->
+        <div class="card">
+            <a href="/quran-translation">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['QURAN_TRANSLATION'] }}
+                </h3>
+            </a>
+            <p>Read and explore comprehensive translations of the Holy Quran.</p>
+        </div>
+
+        <!-- Hadith Translation -->
+        <div class="card">
+            <a href="/hadith-translation">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['HADITH_TRANSLATION'] }}
+                </h3>
+            </a>
+            <p>Access authentic translations of prophetic traditions.</p>
+        </div>
+
+        <!-- Arabic Academic Research -->
+        <div class="card">
+            <a href="/papers?categoryId=1">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['ARABIC_ACADEMIC_RESEARCHES'] }}
+                </h3>
+            </a>
+            <p>Discover scholarly works and academic studies in Arabic.</p>
+        </div>
+
+        <!-- English Academic Research -->
+        <div class="card">
+            <a href="/papers?categoryId=2">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['ENGLISH_ACADEMIC_RESEARCHES'] }}
+                </h3>
+            </a>
+            <p>Read global perspectives and academic research in English.</p>
+        </div>
+
+        <!-- Quran Books -->
+        <div class="card">
+            <a href="/library?categoryId=1">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['QURAN_BOOKS'] }}
+                </h3>
+            </a>
+            <p>Browse our collection of specialized books on Quranic sciences.</p>
+        </div>
+
+        <!-- Hadith Books -->
+        <div class="card">
+            <a href="/library?categoryId=2">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['HADITH_BOOKS'] }}
+                </h3>
+            </a>
+            <p>Deepen your knowledge with authoritative books on Hadith.</p>
+        </div>
+
+        <!-- Specialists Center -->
+        <div class="card">
+            <a href="/specialists-centers">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['SPECIALISTS_CENTER'] }}
+                </h3>
+            </a>
+            <p>Connect with experts and researchers in Islamic translation.</p>
+        </div>
+
+        <!-- News -->
+        <div class="card">
+            <a href="/news-events">
+                <h3 class="title-secondary">
+                    {{ translationService.translations()['HOME']?.['NEWS'] }}
+                </h3>
+            </a>
+            <p>Stay updated with the latest announcements and happenings.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section-light-bg">
+    <div class="container text-center">
+        <h2 class="title-primary">
+            {{ translationService.translations()['HOME']?.['CONTACT_US'] }}
+        </h2>
+        <p class="subtitle">{{ translationService.translations()['HOME']?.['CONTACT_US_SUBTITLE'] }}</p>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmitContact()" class="contact-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" formControlName="name"
+                        [placeholder]="translationService.translations()['HOME']?.['CONTACT_NAME_PLACEHOLDER']"
+                        class="input-field"
+                        [class.error]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+                    <span class="error-message"
+                        *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+                        {{ translationService.translations()['HOME']?.['CONTACT_NAME_ERROR'] }}
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" formControlName="email"
+                        [placeholder]="translationService.translations()['HOME']?.['CONTACT_EMAIL_PLACEHOLDER']"
+                        class="input-field"
+                        [class.error]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+                    <span class="error-message"
+                        *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+                        {{ translationService.translations()['HOME']?.['CONTACT_EMAIL_ERROR'] }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="text" formControlName="address"
+                    [placeholder]="translationService.translations()['HOME']?.['CONTACT_ADDRESS_PLACEHOLDER']"
+                    class="input-field full-width"
+                    [class.error]="contactForm.get('address')?.invalid && contactForm.get('address')?.touched">
+                <span class="error-message"
+                    *ngIf="contactForm.get('address')?.invalid && contactForm.get('address')?.touched">
+                    {{ translationService.translations()['HOME']?.['CONTACT_ADDRESS_ERROR'] }}
+                </span>
+            </div>
+
+            <div class="form-group">
+                <textarea formControlName="message"
+                    [placeholder]="translationService.translations()['HOME']?.['CONTACT_MESSAGE_PLACEHOLDER']"
+                    class="input-field textarea-field full-width" rows="5"
+                    [class.error]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
+                <span class="error-message"
+                    *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
+                    {{ translationService.translations()['HOME']?.['CONTACT_MESSAGE_ERROR'] }}
+                </span>
+            </div>
+
+            <button type="submit" class="btn-primary" [disabled]="loadingService.isLoading()">
+                {{ loadingService.isLoading() ? 'Sending...' :
+                translationService.translations()['HOME']?.['CONTACT_SUBMIT'] }}
+            </button>
+        </form>
+    </div>
+</div>

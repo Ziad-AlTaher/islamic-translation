@@ -1,0 +1,85 @@
+<div class="paper-details-page" *ngIf="paper() as p">
+    <div class="content-wrapper">
+
+        <!-- Navigation / Back -->
+        <div class="nav-header">
+            <a routerLink="/papers" class="back-link">
+                <i class="arrow-icon"></i>
+                {{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['BACK'] }}
+            </a>
+        </div>
+
+        <!-- Main Card -->
+        <div class="details-card">
+
+            <!-- Top Section -->
+            <div class="details-header">
+                <div class="header-content">
+                    <h1 class="paper-title">
+                        <span>{{ p.title }}</span>
+                    </h1>
+
+                    <div class="meta-row main-meta">
+                        <span class="type-badge">
+                            {{ p.type }}
+                        </span>
+                        <span class="date-badge">
+                            <i class="icon-calendar"></i> {{ p.date }}
+                        </span>
+                        <span class="views-badge">
+                            <i class="icon-eye"></i> {{ p.viewCount }} {{
+                            translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['VIEWS'] }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <span class="label">{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['RESEARCHER']
+                        }}</span>
+                    <span class="value">{{ p.researcherName }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['ADMIN']
+                        }}</span>
+                    <span class="value">{{ p.adminName }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['LOCATION']
+                        }}</span>
+                    <span class="value">{{ p.location }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['PAGES']
+                        }}</span>
+                    <span class="value">{{ p.pagesNo }}</span>
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- Content Sections -->
+            <div class="content-section">
+                <h2>{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['SUMMARY'] }}</h2>
+                <p class="text-content">
+                    {{ p.summary }}
+                </p>
+            </div>
+
+            <div class="content-section results-section">
+                <h2>{{ translationService.translations()['TRANSLATIONS']?.['PAPERS']?.['RESULTS'] }}</h2>
+                <p class="text-content">
+                    {{ p.results }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>

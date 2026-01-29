@@ -1,0 +1,103 @@
+<nav class="navbar" [class.open]="isMenuOpen()">
+    <div class="container navbar-content">
+
+        <!-- Logo -->
+        <a routerLink="/" class="logo" (click)="closeMenu()">
+            <!-- <span class="logo-text">Islamic<span class="highlight">Translation</span></span> -->
+            <img src="assets/images/logo.png" alt="Logo" class="logo" />
+        </a>
+
+        <div class="search-wrapper" #dropdown>
+            <!-- Search Icon -->
+            <button class="search-btn" (click)="toggleDropdown($event)">
+                🔍
+            </button>
+
+            <!-- Dropdown Input -->
+            <div class="dropdown" *ngIf="isOpen">
+                <input type="text" placeholder="Search..." [(ngModel)]="searchText" (keyup.enter)="onSearch()" #searchInput />
+            </div>
+        </div>
+
+        <!-- Hamburger Menu (Mobile) -->
+        <button class="hamburger" (click)="toggleMenu()" aria-label="Toggle Navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="nav-links-wrapper" [class.active]="isMenuOpen()">
+            <ul class="nav-links">
+                <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                        (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['HOME'] }}
+                    </a></li>
+                <li><a routerLink="/terminology" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['TERMINOLOGY'] }}
+                    </a></li>
+                <li class="has-submenu">
+                    <a routerLink="/library" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['LIBRARY'] }}
+                    </a>
+                    <ul class="submenu">
+                        <li><a routerLink="/library" [queryParams]="{categoryId: 1}" (click)="closeMenu()">
+                                {{ translationService.translations()['LIBRARY']?.['CATEGORIES']?.['QURAN_BOOKS'] }}
+                            </a></li>
+                        <li><a routerLink="/library" [queryParams]="{categoryId: 2}" (click)="closeMenu()">
+                                {{ translationService.translations()['LIBRARY']?.['CATEGORIES']?.['HADITH_BOOKS'] }}
+                            </a></li>
+                        <li><a routerLink="/library" [queryParams]="{categoryId: 3}" (click)="closeMenu()">
+                                {{ translationService.translations()['LIBRARY']?.['CATEGORIES']?.['ISLAMIC_HISTORY'] }}
+                            </a></li>
+                        <li><a routerLink="/library" [queryParams]="{categoryId: 4}" (click)="closeMenu()">
+                                {{
+                                translationService.translations()['LIBRARY']?.['CATEGORIES']?.['ISLAMIC_JURISPRUDENCE']
+                                }}
+                            </a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a routerLink="/papers" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['PAPERS'] }}
+                    </a>
+                    <ul class="submenu">
+                        <li><a routerLink="/papers" [queryParams]="{categoryId: 1}" (click)="closeMenu()">
+                                {{ translationService.translations()['PAPERS']?.['CATEGORIES']?.['ARABIC'] }}
+                            </a></li>
+                        <li><a routerLink="/papers" [queryParams]="{categoryId: 2}" (click)="closeMenu()">
+                                {{ translationService.translations()['PAPERS']?.['CATEGORIES']?.['ENGLISH'] }}
+                            </a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['TRANSLATIONS'] }}
+                    </a>
+                    <ul class="submenu">
+                        <li><a routerLink="/quran-translation" (click)="closeMenu()">
+                                {{ translationService.translations()['TRANSLATIONS']?.['CATEGORIES']?.['QURAN'] }}
+                            </a></li>
+                        <li><a routerLink="/hadith-translation" (click)="closeMenu()">
+                                {{ translationService.translations()['TRANSLATIONS']?.['CATEGORIES']?.['HADITH'] }}
+                            </a></li>
+                    </ul>
+                </li>
+                <li><a routerLink="/news-events" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['NEWS'] }}
+                    </a></li>
+                <li><a routerLink="/specialists-centers" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['SPECIALISTS_CENTER'] }}
+                    </a></li>
+                <li><a routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+                        {{ translationService.translations()['NAV']?.['ABOUT'] }}
+                    </a></li>
+            </ul>
+
+            <!-- Language Switcher -->
+            <button class="lang-switch" (click)="toggleLanguage()">
+                {{ translationService.currentLang() === 'en' ? 'عربي' : 'English' }}
+            </button>
+        </div>
+    </div>
+</nav>
